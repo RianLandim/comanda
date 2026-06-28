@@ -1,0 +1,32 @@
+{
+	"name": "comanda",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"workspaces": [
+		"apps/*"
+	],
+	"scripts": {
+		"dev": "bun run --filter '*' dev --parallel",
+		"dev:api": "bun run --filter api start:dev",
+		"dev:web": "bun run --filter web dev",
+		"build": "bun run --filter '*' build",
+		"test": "bun run --filter '*' test",
+		"format": "biome format --write .",
+		"lint": "biome lint --write .",
+		"check": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.5",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"trustedDependencies": [
+		"@biomejs/biome",
+		"esbuild",
+		"lightningcss",
+		"@sentry/cli"
+	]
+}
